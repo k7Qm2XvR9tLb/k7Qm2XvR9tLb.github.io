@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red Scare Podcast Archive – Every Episode, Free &amp; Patreon</title>
+  <meta name="description" content="The complete Red Scare podcast archive with Anna Khachiyan and Dasha Nekrasova. Every episode, free and Patreon, searchable by title, guest and topic, with YouTube and MP3 links.">
+  <meta name="keywords" content="Red Scare, Red Scare podcast, Red Scare podcast archive, Red Scare episodes, Red Scare podcast episodes free, Red Scare Patreon, Red Scare podcast Patreon episodes, Red Scare MP3, Anna Khachiyan, Dasha Nekrasova, Anna and Dasha podcast">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://joytanker.com/redscare/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="joytanker">
+  <meta property="og:title" content="Red Scare Podcast Archive">
+  <meta property="og:description" content="Every Red Scare episode with Anna Khachiyan and Dasha Nekrasova, free and Patreon, searchable, with YouTube and MP3 links.">
+  <meta property="og:url" content="https://joytanker.com/redscare/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Red Scare Podcast Archive">
+  <meta name="twitter:description" content="Every Red Scare episode with Anna Khachiyan and Dasha Nekrasova, free and Patreon, searchable, with YouTube and MP3 links.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Red Scare Podcast Archive",
+    "url": "https://joytanker.com/redscare/",
+    "description": "The complete Red Scare podcast archive: every free and Patreon episode, searchable, with YouTube and MP3 links.",
+    "keywords": "Red Scare podcast, Red Scare archive, Red Scare Patreon episodes, Anna Khachiyan, Dasha Nekrasova",
+    "isPartOf": { "@type": "WebSite", "name": "joytanker", "url": "https://joytanker.com/" },
+    "about": {
+      "@type": "PodcastSeries",
+      "name": "Red Scare",
+      "author": [
+        { "@type": "Person", "name": "Anna Khachiyan" },
+        { "@type": "Person", "name": "Dasha Nekrasova" }
+      ]
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #000;
+      --panel: #111;
+      --line: #262626;
+      --text: #f2f2f2;
+      --muted: #9a9a9a;
+      --free: #ffdcc2;      /* peach, from the sheet's free rows */
+      --patreon: #b7e1cd;   /* green, from the sheet's patreon rows */
+      --accent: #ff4d4d;
+      --red: #e8141c;
+      --font: Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+    a { color: inherit; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 16px 64px; }
+
+    header { text-align: center; margin-bottom: 28px; }
+    header .back { display: inline-block; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 18px; }
+    header .back:hover { color: var(--text); }
+    h1 { margin: 0; color: var(--red); font-size: clamp(2.2em, 7vw, 4.5em); font-weight: bold; letter-spacing: -0.02em; line-height: 1; }
+    .ext-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 16px; font-size: 14px; }
+    .ext-links, .ext-links a { color: var(--muted); text-decoration: none; }
+    .ext-links a:hover { color: var(--text); text-decoration: underline; }
+
+    .controls {
+      position: sticky; top: 0; z-index: 5; background: var(--bg);
+      padding: 12px 0; border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; align-items: center;
+    }
+    .controls input, .controls select {
+      font: inherit; font-size: 15px; color: var(--text); background: var(--panel);
+      border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0;
+    }
+    .controls input:focus, .controls select:focus { outline: 2px solid #555; outline-offset: 0; }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .seg button {
+      font: inherit; font-size: 14px; color: var(--muted); background: var(--panel);
+      border: 0; padding: 10px 12px; cursor: pointer;
+    }
+    .seg button + button { border-left: 1px solid var(--line); }
+    .seg button[aria-pressed="true"] { color: #000; background: var(--text); font-weight: bold; }
+    .seg button[data-access="free"][aria-pressed="true"] { background: var(--free); }
+    .seg button[data-access="patreon"][aria-pressed="true"] { background: var(--patreon); }
+    .status { color: var(--muted); font-size: 13px; padding: 10px 0 4px; display: flex; justify-content: space-between; gap: 12px; }
+    .status button { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); font-weight: bold; padding: 10px 8px; border-bottom: 1px solid var(--line);
+      white-space: nowrap; user-select: none;
+    }
+    thead th[data-sort] { cursor: pointer; }
+    thead th[data-sort]:hover { color: var(--text); }
+    thead th .arrow { display: inline-block; width: 1em; }
+    tbody tr { border-bottom: 1px solid var(--line); }
+    tbody tr:hover { background: #0b0b0b; }
+    td { padding: 14px 8px; vertical-align: top; }
+    td.num { font-variant-numeric: tabular-nums; color: var(--muted); width: 52px; }
+    td.date { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; width: 110px; }
+    td.access { width: 120px; }
+    td.links { width: 150px; white-space: nowrap; text-align: right; }
+
+    .title { font-weight: bold; font-size: 17px; line-height: 1.3; }
+    .desc {
+      color: #bdbdbd; font-size: 14px; line-height: 1.5; margin-top: 6px; white-space: pre-line;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      overflow-wrap: anywhere; cursor: pointer;
+    }
+    .desc.open { display: block; cursor: auto; }
+    .desc a { color: #ddd; }
+    mark { background: #ffe066; color: #000; border-radius: 2px; padding: 0 1px; }
+
+    .badge { display: inline-block; font-size: 12px; font-weight: bold; color: #000; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+    .badge.free { background: var(--free); }
+    .badge.patreon { background: var(--patreon); }
+
+    .btn {
+      display: inline-block; font-size: 13px; font-weight: bold; text-decoration: none;
+      border: 1px solid #444; border-radius: 6px; padding: 6px 10px; margin-left: 6px;
+    }
+    .btn:hover { background: var(--text); color: #000; border-color: var(--text); }
+    .btn.off { color: #555; border-color: #2a2a2a; cursor: not-allowed; }
+    .btn.off:hover { background: none; color: #555; }
+
+    .empty, .loading { text-align: center; color: var(--muted); padding: 60px 0; }
+    .error { text-align: center; color: var(--accent); padding: 60px 0; }
+
+    @media (max-width: 760px) {
+      /* Compact, two-row sticky bar: search on top; access + year + sort below. */
+      .controls { grid-template-columns: 1fr auto auto; gap: 6px; padding: 8px 0; }
+      .controls input { grid-column: 1 / -1; padding: 7px 10px; }  /* stays 16px so iOS doesn't zoom */
+      .controls input, .controls select { font-size: 16px; border-radius: 7px; }
+      .controls select {
+        -webkit-appearance: none; appearance: none; padding: 6px 24px 6px 9px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239a9a9a' stroke-width='1.5'/%3E%3C/svg%3E");
+        background-repeat: no-repeat; background-position: right 9px center;
+      }
+      .seg { display: flex; min-width: 0; border-radius: 7px; }
+      .seg button { flex: 1; font-size: 13px; padding: 6px 4px; }
+      .status { padding-top: 8px; }
+      thead { display: none; }
+      table, tbody, tr, td { display: block; width: auto !important; }
+      tbody tr { display: grid; grid-template-columns: auto auto 1fr; gap: 4px 10px; padding: 14px 0; align-items: center; }
+      td { padding: 0; }
+      td.num { grid-column: 1; grid-row: 1; }
+      td.date { grid-column: 2; grid-row: 1; }
+      td.access { grid-column: 3; grid-row: 1; justify-self: end; }
+      td.main { grid-column: 1 / -1; padding-top: 4px; }
+      td.links { grid-column: 1 / -1; text-align: left; padding-top: 6px; }
+      td.links .btn:first-child { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="back" href="/">&larr; joytanker</a>
+      <h1>Red Scare Podcast Archive</h1>
+      <nav class="ext-links" id="extLinks"></nav>
+    </header>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search titles, descriptions, guests…" autocomplete="off" aria-label="Search episodes">
+      <div class="seg" role="group" aria-label="Access">
+        <button type="button" data-access="all" aria-pressed="true">All</button>
+        <button type="button" data-access="free" aria-pressed="false">Free</button>
+        <button type="button" data-access="patreon" aria-pressed="false">Patreon</button>
+      </div>
+      <select id="year" aria-label="Year"><option value="">Year</option></select>
+      <select id="sort" aria-label="Sort">
+        <option value="num:desc">Newest</option>
+        <option value="num:asc">Oldest</option>
+        <option value="title:asc">A–Z</option>
+        <option value="title:desc">Z–A</option>
+      </select>
+    </div>
+    <div class="status"><span id="count"></span><button type="button" id="reset" hidden>Clear filters</button></div>
+
+    <div id="out"><div class="loading">Loading episodes…</div></div>
+  </div>
+
+  <script>
+  (function () {
+    var SHEET_ID = '1x_Y41euu57wzXSPcAx8SjKWVswW4H7-9SNcyZ1LP6Wk';
+    var EPISODES_GID = '381254017';
+    var LINKS_GID = '1878270918';
+
+    var $ = function (id) { return document.getElementById(id); };
+    var state = { q: '', access: 'all', year: '', sort: 'num', dir: 'desc' };
+    var episodes = [];
+
+    function gviz(gid) {
+      var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&gid=' + gid;
+      return fetch(url).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (t) {
+        var m = t.match(/setResponse\(([\s\S]*)\);?\s*$/);
+        if (!m) throw new Error('Unexpected response');
+        var data = JSON.parse(m[1]);
+        if (data.status === 'error') throw new Error('Sheet error');
+        var rows = data.table.rows.map(function (row) {
+          return (row.c || []).map(function (c) { return c ? c : { v: null }; });
+        });
+        rows.cols = data.table.cols || [];
+        return rows;
+      });
+    }
+
+    function str(c) { return c && c.v != null ? String(c.v) : ''; }
+    function isUrl(s) { return /^https?:\/\//i.test(s); }
+
+    function parseDate(c) {
+      var m = /Date\((\d+),(\d+),(\d+)/.exec(str(c));
+      return m ? new Date(+m[1], +m[2], +m[3]) : null;
+    }
+
+    // Work out which column holds what by looking at the contents, not the position,
+    // so inserting, removing or reordering columns in the sheet doesn't break the page.
+    function detectColumns(rows) {
+      var cols = rows.cols || [];
+      var n = Math.max(cols.length, rows.reduce(function (m, r) { return Math.max(m, r.length); }, 0));
+      var stats = [];
+      for (var i = 0; i < n; i++) {
+        var vals = rows.map(function (r) { return str(r[i]).trim(); }).filter(Boolean);
+        var frac = function (re) {
+          return vals.length ? vals.filter(function (v) { return re.test(v); }).length / vals.length : 0;
+        };
+        var uniq = {}; vals.forEach(function (v) { uniq[v] = 1; });
+        stats.push({
+          i: i,
+          type: cols[i] ? cols[i].type : '',
+          count: vals.length,
+          unique: vals.length ? Object.keys(uniq).length / vals.length : 0,
+          avgLen: vals.length ? vals.reduce(function (a, v) { return a + v.length; }, 0) / vals.length : 0,
+          dateLike: rows.filter(function (r) { return /^Date\(/.test(str(r[i])); }).length / Math.max(1, rows.length),
+          numLike: frac(/^\d+(\.0+)?$/),
+          access: frac(/^(free|patreon)/i),
+          yt: frac(/^https?:\/\/(www\.)?(youtu\.be|youtube\.com)\//i),
+          mp3: frac(/^https?:\/\/(drive\.google\.com\/file|.*\.mp3(\?|$)|archive\.org\/)/i),
+          linkLabel: frac(/^(youtube|mp3):/i)
+        });
+      }
+      var used = {};
+      function pick(test, score) {
+        var best = null;
+        stats.forEach(function (c) {
+          if (used[c.i] || !c.count || !test(c)) return;
+          if (!best || score(c) > score(best)) best = c;
+        });
+        if (best) used[best.i] = true;
+        return best ? best.i : -1;
+      }
+      var m = {};
+      m.date = pick(function (c) { return c.type === 'date' || c.dateLike > 0.5; }, function (c) { return c.dateLike; });
+      m.num = pick(function (c) { return c.type === 'number' || c.numLike > 0.8; }, function (c) { return c.unique - Math.abs(c.i - m.date) / 100; });
+      m.access = pick(function (c) { return c.access > 0.8; }, function (c) { return c.access; });
+      m.yt = pick(function (c) { return c.yt > 0.5; }, function (c) { return c.yt; });
+      m.mp3 = pick(function (c) { return c.mp3 > 0.5; }, function (c) { return c.mp3; });
+      // Titles and descriptions: mostly-unique text, not the "youtube: …" / "mp3: …" link labels.
+      var textCol = function (c) { return c.unique > 0.8 && c.linkLabel < 0.5 && c.count > rows.length * 0.5; };
+      m.desc = pick(textCol, function (c) { return c.avgLen; });
+      m.title = pick(textCol, function (c) { return -Math.abs(c.i - (m.date + 1)); });
+      return m;
+    }
+
+    var COL = {};
+    function cell(r, key) { return COL[key] > -1 ? r[COL[key]] : { v: null }; }
+
+    function toEpisode(r) {
+      var access = str(cell(r, 'access')).trim();
+      var date = parseDate(cell(r, 'date'));
+      var n = cell(r, 'num'), d = cell(r, 'date');
+      var mp3 = str(cell(r, 'mp3')).trim(), yt = str(cell(r, 'yt')).trim();
+      var e = {
+        num: n && n.v != null ? Number(n.v) : 0,
+        numLabel: (n && n.f) || str(n),
+        date: date,
+        dateLabel: (d && d.f) || '',
+        year: date ? String(date.getFullYear()) : '',
+        title: str(cell(r, 'title')).trim(),
+        access: /^patreon/i.test(access) ? 'patreon' : 'free',
+        accessLabel: /^patreon/i.test(access) ? access.replace(/^patreon/i, 'Patreon') : 'Free',
+        desc: str(cell(r, 'desc')).replace(/\s+$/, ''),
+        mp3: isUrl(mp3) ? mp3 : '',
+        yt: isUrl(yt) ? yt : '',
+        ytNote: isUrl(yt) ? '' : yt
+      };
+      e.hay = (e.numLabel + ' #' + e.num + ' ' + e.title + ' ' + e.desc + ' ' + e.accessLabel).toLowerCase();
+      return e;
+    }
+
+    // ---------- rendering helpers ----------
+    function esc(s) {
+      return s.replace(/[&<>"']/g, function (ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+      });
+    }
+    function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+    var hlRe = null;
+    function hl(text) {
+      if (!hlRe) return esc(text);
+      var out = '', last = 0, m;
+      hlRe.lastIndex = 0;
+      while ((m = hlRe.exec(text))) {
+        if (!m[0]) { hlRe.lastIndex++; continue; }
+        out += esc(text.slice(last, m.index)) + '<mark>' + esc(m[0]) + '</mark>';
+        last = m.index + m[0].length;
+      }
+      return out + esc(text.slice(last));
+    }
+
+    var URL_RE = /((?:https?:\/\/|www\.)[^\s<>"]+[^\s<>".,;:!?)\]'])/gi;
+    function richText(text) {
+      var out = '', last = 0, m;
+      URL_RE.lastIndex = 0;
+      while ((m = URL_RE.exec(text))) {
+        out += hl(text.slice(last, m.index));
+        var href = /^www\./i.test(m[0]) ? 'https://' + m[0] : m[0];
+        out += '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + hl(m[0]) + '</a>';
+        last = m.index + m[0].length;
+      }
+      return out + hl(text.slice(last));
+    }
+
+    function rowHtml(e) {
+      var yt = e.yt
+        ? '<a class="btn" href="' + esc(e.yt) + '" target="_blank" rel="noopener noreferrer">YouTube</a>'
+        : '<span class="btn off" title="' + esc(e.ytNote || 'Not on YouTube') + '">YouTube</span>';
+      var mp3 = e.mp3
+        ? '<a class="btn" href="' + esc(e.mp3) + '" target="_blank" rel="noopener noreferrer">MP3</a>'
+        : '<span class="btn off">MP3</span>';
+      return '<tr>' +
+        '<td class="num">' + hl(e.numLabel) + '</td>' +
+        '<td class="date">' + esc(e.dateLabel) + '</td>' +
+        '<td class="main"><div class="title">' + hl(e.title) + '</div>' +
+          (e.desc ? '<div class="desc">' + richText(e.desc) + '</div>' : '') + '</td>' +
+        '<td class="access"><span class="badge ' + e.access + '">' + hl(e.accessLabel) + '</span></td>' +
+        '<td class="links">' + yt + mp3 + '</td>' +
+      '</tr>';
+    }
+
+    function arrow(key) {
+      if (state.sort !== key) return '<span class="arrow"></span>';
+      return '<span class="arrow">' + (state.dir === 'asc' ? '▲' : '▼') + '</span>';
+    }
+
+    function render() {
+      var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      hlRe = terms.length
+        ? new RegExp(terms.map(reEsc).sort(function (a, b) { return b.length - a.length; }).join('|'), 'gi')
+        : null;
+
+      var list = episodes.filter(function (e) {
+        if (state.access !== 'all' && e.access !== state.access) return false;
+        if (state.year && e.year !== state.year) return false;
+        for (var i = 0; i < terms.length; i++) if (e.hay.indexOf(terms[i]) === -1) return false;
+        return true;
+      });
+
+      var k = state.sort, d = state.dir === 'asc' ? 1 : -1;
+      list.sort(function (a, b) {
+        var x, y;
+        if (k === 'title') { x = a.title.toLowerCase(); y = b.title.toLowerCase(); return x < y ? -d : x > y ? d : 0; }
+        if (k === 'access') { x = a.access + String(a.num).padStart(5, '0'); y = b.access + String(b.num).padStart(5, '0'); return x < y ? -d : x > y ? d : 0; }
+        return (a.num - b.num) * d; // num and date share the same order
+      });
+
+      $('count').textContent = list.length === episodes.length
+        ? episodes.length + ' episodes'
+        : list.length + ' of ' + episodes.length + ' episodes';
+      $('reset').hidden = !(state.q || state.access !== 'all' || state.year);
+
+      if (!list.length) {
+        $('out').innerHTML = '<div class="empty">No episodes match.</div>';
+        return;
+      }
+      $('out').innerHTML =
+        '<table><thead><tr>' +
+          '<th data-sort="num">#' + arrow('num') + '</th>' +
+          '<th data-sort="date">Date' + arrow('date') + '</th>' +
+          '<th data-sort="title">Episode' + arrow('title') + '</th>' +
+          '<th data-sort="access">Access' + arrow('access') + '</th>' +
+          '<th style="text-align:right">Listen</th>' +
+        '</tr></thead><tbody>' + list.map(rowHtml).join('') + '</tbody></table>';
+    }
+
+    // ---------- URL state (shareable searches) ----------
+    function readUrl() {
+      var p = new URLSearchParams(location.search);
+      state.q = p.get('q') || '';
+      state.access = ['free', 'patreon'].indexOf(p.get('access')) > -1 ? p.get('access') : 'all';
+      state.year = p.get('year') || '';
+      var s = (p.get('sort') || 'num:desc').split(':');
+      state.sort = ['num', 'date', 'title', 'access'].indexOf(s[0]) > -1 ? s[0] : 'num';
+      state.dir = s[1] === 'asc' ? 'asc' : 'desc';
+    }
+    function writeUrl() {
+      var p = new URLSearchParams();
+      if (state.q) p.set('q', state.q);
+      if (state.access !== 'all') p.set('access', state.access);
+      if (state.year) p.set('year', state.year);
+      if (!(state.sort === 'num' && state.dir === 'desc')) p.set('sort', state.sort + ':' + state.dir);
+      var qs = p.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+    }
+    function syncControls() {
+      $('q').value = state.q;
+      $('year').value = state.year;
+      var sv = (state.sort === 'date' ? 'num' : state.sort) + ':' + state.dir;
+      $('sort').value = [].some.call($('sort').options, function (o) { return o.value === sv; }) ? sv : '';
+      [].forEach.call(document.querySelectorAll('.seg button'), function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.access === state.access));
+      });
+    }
+    function update() { writeUrl(); syncControls(); render(); }
+
+    // ---------- events ----------
+    var t;
+    $('q').addEventListener('input', function () {
+      clearTimeout(t);
+      var v = this.value;
+      t = setTimeout(function () { state.q = v.trim(); writeUrl(); render(); }, 120);
+    });
+    document.querySelector('.seg').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      state.access = b.dataset.access; update();
+    });
+    $('year').addEventListener('change', function () { state.year = this.value; update(); });
+    $('sort').addEventListener('change', function () {
+      if (!this.value) return;
+      var s = this.value.split(':'); state.sort = s[0]; state.dir = s[1]; update();
+    });
+    $('reset').addEventListener('click', function () {
+      state.q = ''; state.access = 'all'; state.year = ''; update(); $('q').focus();
+    });
+    $('out').addEventListener('click', function (ev) {
+      var th = ev.target.closest('th[data-sort]');
+      if (th) {
+        var k = th.dataset.sort;
+        if (state.sort === k) state.dir = state.dir === 'asc' ? 'desc' : 'asc';
+        else { state.sort = k; state.dir = (k === 'title' || k === 'access') ? 'asc' : 'desc'; }
+        update(); return;
+      }
+      var d = ev.target.closest('.desc');
+      if (d && !ev.target.closest('a') && !d.classList.contains('open')) d.classList.add('open');
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === '/' && document.activeElement !== $('q')) { ev.preventDefault(); $('q').focus(); }
+    });
+
+    // ---------- load ----------
+    readUrl();
+    syncControls();
+
+    gviz(EPISODES_GID).then(function (rows) {
+      COL = detectColumns(rows);
+      if (COL.title < 0) throw new Error('couldn’t find the episode titles in the sheet');
+      episodes = rows.map(toEpisode).filter(function (e) { return e.title; });
+      var years = {};
+      episodes.forEach(function (e) { if (e.year) years[e.year] = 1; });
+      Object.keys(years).sort().reverse().forEach(function (y) {
+        var o = document.createElement('option'); o.value = y; o.textContent = y; $('year').appendChild(o);
+      });
+      syncControls();
+      render();
+    }).catch(function (err) {
+      $('out').innerHTML = '<div class="error">Couldn’t load the episode list (' + esc(err.message) + ').<br>' +
+        '<a href="https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit" target="_blank" rel="noopener">Open the spreadsheet instead</a></div>';
+    });
+
+    gviz(LINKS_GID).then(function (rows) {
+      // URLs come from the sheet's "Links" tab, looked up by their label there.
+      var urls = {};
+      rows.forEach(function (r) {
+        var label = str(r[0]).trim().toLowerCase(), href = str(r[1]).trim();
+        if (!label || !href) return;
+        if (!/^https?:\/\//i.test(href)) href = 'https://' + href;
+        urls[label] = href;
+      });
+      function link(key, text) {
+        return urls[key]
+          ? '<a href="' + esc(urls[key]) + '" target="_blank" rel="noopener noreferrer">' + esc(text) + '</a>'
+          : '';
+      }
+      var mirrors = [link('master drive', 'Drive'), link('archive.org mirror', 'Archive.org')].filter(Boolean);
+      $('extLinks').innerHTML = link('youtube', 'YouTube') +
+        (mirrors.length ? '<span>Mirrors: ' + mirrors.join(' / ') + '</span>' : '') +
+        '<a href="https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit?gid=' + EPISODES_GID + '#gid=' + EPISODES_GID +
+          '" target="_blank" rel="noopener noreferrer">csv</a>';
+    }).catch(function () {});
+  })();
+  </script>
+</body>
+</html>

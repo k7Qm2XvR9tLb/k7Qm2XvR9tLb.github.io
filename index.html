@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>joytanker</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<nav>
+<a href="/" class="active-page">Home</a> |
+<a href="/about/">About</a>
+</nav>
+</header>
+
+<h1>joytanker</h1>
+<p>Welcome. These are the projects of joytanker:</p>
+<dl class="list">
+<dt><a href="/timecrisis">Time Crisis Archive</a></dt>
+<dd>An archive of Time Crisis with Ezra Koenig</dd>
+<dt><a href="/redscare/">Red Scare Podcast Archive</a></dt>
+<dd>An archive of the Red Scare podcast</dd>
+</dl>
+
+<img id="manul" class="manul" alt="Pallas cat" hidden>
+<script>
+(function () {
+  var img = document.getElementById('manul');
+  fetch('/gifs.txt').then(function (r) { return r.text(); }).then(function (t) {
+    var gifs = t.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+    var last = null;
+    try { last = sessionStorage.getItem('lastManul'); } catch (e) {}
+    function pick() {
+      if (!gifs.length) return;
+      var choices = gifs.length > 1 ? gifs.filter(function (g) { return g !== last; }) : gifs;
+      var g = choices[Math.floor(Math.random() * choices.length)];
+      gifs.splice(gifs.indexOf(g), 1);
+      img.src = g;
+      try { sessionStorage.setItem('lastManul', g); } catch (e) {}
+    }
+    img.onload = function () { img.hidden = false; img.classList.add('shown'); };
+    img.onerror = pick;
+    pick();
+  });
+})();
+</script>
+
+
+
+<footer><pre>joytanker &copy; 2026</pre></footer>
+</body>
+</html>
