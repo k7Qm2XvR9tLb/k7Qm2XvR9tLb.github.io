@@ -1,18 +1,18 @@
 body {
   color: #fff;
-  background: #12161a;
+  background: #000;
   margin: 1em auto;
   padding: 1em;
   max-width: 50em;
   font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-a { color: #66cc66; text-decoration: none; }
+a { color: #ff0000; text-decoration: none; }
 a:hover, .active-page { color: #cc66cc; }
 
 nav { font-size: 17px; }
 
-code, dt { color: #66cc66; }
+code, dt { color: #ff0000; }
 
 dt { position: relative; display: inline-block; }
 .list {
@@ -43,3 +43,12 @@ dt { position: relative; display: inline-block; }
 
 footer { clear: both; margin-top: 2em; }
 footer pre { white-space: pre-wrap; }
+
+#list { width: 100%; border-collapse: collapse; }
+#list th, #list td { text-align: left; padding: 2px 6px; vertical-align: top; }
+#list th { cursor: pointer; user-select: none; }
+#list th, #list tr:nth-child(2n) { background: #222a31; }
+#list th[aria-sort="ascending"]::after { content: " \25B4"; }
+#list th[aria-sort="descending"]::after { content: " \25BE"; }
+a.file { color: #6699ff; }
+a.file:hover { color: #cc66cc; }

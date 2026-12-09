@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<nav>
+<a href="/">Home</a>
+<a href="/library/" class="active-page">Library</a>
+<a href="/about/">About</a>
+</nav>
+</header>
+
+<h1>Library</h1>
+<p>Here you can find audiobooks and EPUBs I have produced. You can sort rows by clicking on the column headers.</p>
+
+<table id="list">
+<thead><tr><th style="width:60%">Name</th><th style="width:30%">Author</th><th style="width:10%">Date</th></tr></thead>
+<tbody>
+<tr><td><a href="https://youtu.be/36mDrg60gx0">The Ordeal of Civility: Freud, Marx, Levi-Strauss and the Jewish Struggle with Modernity</a> <a class="file" href="https://archive.org/download/the-ordeal-of-civility-john-murray-cuddihy-2/The%20Ordeal%20of%20Civility%20-%20John%20Murray%20Cuddihy%20%282%29.epub">[EPUB]</a></td><td>Cuddihy, John Murray</td><td>1974</td></tr>
+</tbody>
+</table>
+
+<script>
+(function () {
+  var table = document.getElementById('list');
+  var heads = table.tHead.rows[0].cells;
+  var body = table.tBodies[0];
+  Array.prototype.forEach.call(heads, function (th, col) {
+    th.addEventListener('click', function () {
+      var dir = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+      Array.prototype.forEach.call(heads, function (h) { h.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+      var rows = Array.prototype.slice.call(body.rows);
+      rows.sort(function (a, b) {
+        var x = a.cells[col].textContent.trim(), y = b.cells[col].textContent.trim();
+        return dir * x.localeCompare(y, undefined, { numeric: true, sensitivity: 'base' });
+      });
+      rows.forEach(function (r) { body.appendChild(r); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
