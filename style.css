@@ -52,3 +52,21 @@ footer pre { white-space: pre-wrap; }
 #list th[aria-sort="descending"]::after { content: " \25BE"; }
 a.file { color: #6699ff; }
 a.file:hover { color: #cc66cc; }
+
+/* candle fixed to the bottom edge of the viewport */
+body { padding-bottom: calc(1em + min(54vw, 216px)); }
+body::after {
+  content: "";
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 360px);
+  aspect-ratio: 540 / 320;
+  background: url(/candle.gif) center bottom / contain no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 62% 100% at 50% 100%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 100% at 50% 100%, #000 55%, transparent 100%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 10;
+}
